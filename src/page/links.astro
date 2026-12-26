@@ -1,0 +1,68 @@
+---
+export const prerender = true;
+import { DATA } from "@/data/resume";
+
+const s = DATA.contact.social;
+const links = [
+  ["Instagram", "fa-brands fa-instagram", s.Instagram.url],
+  ["Twitter / X", "fa-brands fa-twitter", s.X.url],
+  ["YouTube", "fa-brands fa-youtube", s.Youtube.url],
+  ["LinkedIn", "fa-brands fa-linkedin", s.LinkedIn.url],
+  ["GitHub", "fa-brands fa-github", s.GitHub.url],
+  ["TikTok", "fa-brands fa-tiktok", s.TikTok.url],
+  ["My Website", "fa-solid fa-globe", "/"],
+  ["Email Me", "fa-solid fa-envelope", s.email.url],
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{DATA.name} | Links</title>
+    <meta name="description" content={DATA.description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  </head>
+  <body>
+    <main>
+      <img class="avatar" src={DATA.avatarUrl} alt="Profile Picture" />
+      <h1>{DATA.name}</h1>
+      <p class="bio">{DATA.description}</p>
+      <nav>
+        {links.map(([label, icon, url]) => (
+          <a href={url} target={url.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">
+            <i class={icon} aria-hidden="true"></i>{label}
+          </a>
+        ))}
+      </nav>
+      <footer>© {new Date().getFullYear()} {DATA.name}. All rights reserved.</footer>
+    </main>
+  </body>
+</html>
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; color: #fff; font-family: Inter, system-ui, sans-serif;
+    background:
+      radial-gradient(circle at 80% 55%, #ff3c7814, transparent 45%),
+      radial-gradient(circle at 20% 70%, #3c78ff14, transparent 45%),
+      radial-gradient(circle at 45% 95%, #3cffb40d, transparent 40%),
+      #0a0a0a;
+  }
+  main { max-width: 552px; margin: auto; padding: 48px 24px 40px; text-align: center; }
+  .avatar { width: 120px; height: 120px; border-radius: 50%; border: 3px solid #6366f1; object-fit: cover; }
+  h1 { font-size: 28px; margin: 32px 0 14px; color: #e5e5e5; }
+  .bio { max-width: 260px; min-width: min(100%, 260px); margin: auto; font-size: 15px; line-height: 1.65; color: #a3a3a3; }
+  nav { display: grid; gap: 16px; margin-top: 50px; }
+  a {
+    display: flex; align-items: center; gap: 16px; height: 66px; padding: 0 32px;
+    border: 1px solid #ffffff1a; border-radius: 12px; background: #ffffff0d;
+    color: #fff; text-decoration: none; font-size: 16px; font-weight: 500; transition: .2s;
+  }
+  a:hover, a:focus-visible { transform: translateY(-2px); border-color: #6366f1; }
+  i { width: 26px; font-size: 24px; text-align: center; }
+  footer { margin-top: 52px; font-size: 13px; color: #8a8a8a; }
+</style>
